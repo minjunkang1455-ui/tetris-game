@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>네온 테트리스 (Neon Tetris)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>NEON TETRIS</h1>
+        </div>
+        <div class="header-buttons">
+            <button id="toggle-sound" class="pill-btn active">🔊 효과음: ON</button>
+            <button id="toggle-music" class="pill-btn">🎶 BGM: OFF</button>
+        </div>
+    </header>
+
+    <div class="game-container">
+        <!-- Left Side: HOLD & STATS -->
+        <div class="side-panel">
+            <div class="card">
+                <div class="card-title">HOLD</div>
+                <canvas id="hold-canvas" width="120" height="100"></canvas>
+            </div>
+
+            <div class="card">
+                <div class="stat-item">
+                    <div class="stat-label">HIGH SCORE</div>
+                    <div id="high-score" class="stat-value high-score">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">SCORE</div>
+                    <div id="score" class="stat-value">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">LEVEL</div>
+                    <div id="level" class="stat-value">1</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">LINES</div>
+                    <div id="lines" class="stat-value">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center: MAIN BOARD -->
+        <div class="board-wrapper">
+            <canvas id="board" width="300" height="600"></canvas>
+            <div id="combo-display"></div>
+
+            <!-- Game Over Overlay -->
+            <div id="game-over-overlay" class="overlay">
+                <h2>GAME OVER</h2>
+                <p>최종 점수: <span id="final-score" style="color: var(--neon-yellow); font-weight: bold;">0</span></p>
+                <button id="restart-btn" class="action-btn">다시 시작 (R)</button>
+            </div>
+
+            <!-- Pause Overlay -->
+            <div id="pause-overlay" class="overlay">
+                <h2 style="color: var(--neon-blue);">일시 정지</h2>
+                <p>게임이 일시정지되었습니다.</p>
+                <button id="resume-btn" class="action-btn">계속하기 (P)</button>
+            </div>
+        </div>
+
+        <!-- Right Side: NEXT & CONTROLS -->
+        <div class="side-panel">
+            <div class="card">
+                <div class="card-title">NEXT</div>
+                <canvas id="next-canvas" width="120" height="220"></canvas>
+            </div>
+
+            <div class="card controls-guide">
+                <div class="card-title">조작법</div>
+                <div class="guide-row">
+                    <span>이동</span>
+                    <span><span class="key-badge">◀</span> <span class="key-badge">▶</span></span>
+                </div>
+                <div class="guide-row">
+                    <span>소프트 드롭</span>
+                    <span class="key-badge">▼</span>
+                </div>
+                <div class="guide-row">
+                    <span>하드 드롭</span>
+                    <span class="key-badge">SPACE</span>
+                </div>
+                <div class="guide-row">
+                    <span>회전(시계)</span>
+                    <span><span class="key-badge">▲</span> <span class="key-badge">X</span></span>
+                </div>
+                <div class="guide-row">
+                    <span>회전(반시계)</span>
+                    <span class="key-badge">Z</span>
+                </div>
+                <div class="guide-row">
+                    <span>홀드</span>
+                    <span><span class="key-badge">C</span> <span class="key-badge">Shift</span></span>
+                </div>
+                <div class="guide-row">
+                    <span>일시정지</span>
+                    <span><span class="key-badge">P</span> <span class="key-badge">Esc</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div class="mobile-controls">
+        <div class="touch-row">
+            <button id="btn-hold" class="touch-btn">HOLD</button>
+            <button id="btn-rotate" class="touch-btn primary">🔄 회전</button>
+            <button id="btn-pause" class="touch-btn">⏸️</button>
+        </div>
+        <div class="touch-row">
+            <button id="btn-left" class="touch-btn">◀</button>
+            <button id="btn-down" class="touch-btn">▼</button>
+            <button id="btn-right" class="touch-btn">▶</button>
+            <button id="btn-drop" class="touch-btn primary">⤓ 하드드롭</button>
+        </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="tetris.js"></script>
+</body>
+</html>
